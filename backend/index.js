@@ -6,6 +6,7 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import blogRoutes from "./routes/blogRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
+import requestLogger from "./middleware/requestLogger.js";
 
 dotenv.config();
 connectDB();
@@ -14,6 +15,8 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.use(requestLogger);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/blogs", blogRoutes);
